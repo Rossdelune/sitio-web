@@ -494,11 +494,12 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
 /* print */
 .print-only{display:none;}
 @media print{
+  html,body{min-height:0!important;}
   .print-only{display:inline!important;}
   body > *:not(.overlay):not(#screen-panel):not(#modal-qr-print):not(#modal-lote-print){display:none!important;}
   .overlay{display:none!important;}
   /* Corte de caja — impresión directa desde la sección */
-  #screen-panel{display:block!important;}
+  #screen-panel{display:block!important;min-height:0!important;}
   .topbar,#nav-bar,.no-print{display:none!important;}
   .section{display:none!important;}
   #sec-corte-caja.active{display:block!important;}
@@ -509,12 +510,12 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
   }
   #modal-qr-print.printing .no-print{display:none!important;}
   #modal-contrato.open,#modal-nota.open,#modal-nota-sencilla.open,#modal-entrega.open,#modal-ajustes.open,#modal-cotizacion-print.open{
-    display:block!important;position:fixed!important;
+    display:block!important;position:absolute!important;
     inset:0!important;overflow:auto!important;
     background:#fff!important;z-index:9999!important;
   }
   #modal-contrato.open>div,#modal-nota.open>div,#modal-nota-sencilla.open>div,#modal-entrega.open>div,#modal-ajustes.open>div,#modal-cotizacion-print.open>div{
-    box-shadow:none!important;padding:.5cm!important;max-width:100%!important;
+    box-shadow:none!important;padding:.2cm!important;max-width:100%!important;min-height:0!important;height:auto!important;
   }
   #modal-contrato .no-print,#modal-nota .no-print,#modal-nota-sencilla .no-print,#modal-entrega .no-print,#modal-ajustes .no-print,#modal-cotizacion-print .no-print{
     display:none!important;
@@ -522,8 +523,8 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
   #modal-contrato button,#modal-nota button,#modal-nota-sencilla button,#modal-entrega button,#modal-ajustes button,#modal-cotizacion-print button,
   .no-print{display:none!important;}
   @page{margin:.4cm;size:letter portrait;}
-  #contrato-content p{margin-bottom:3pt!important;margin-top:0!important;}
-  #contrato-content table{margin-bottom:4pt!important;}
+  #contrato-content p{margin-bottom:2pt!important;margin-top:0!important;line-height:1.28!important;}
+  #contrato-content table{margin-bottom:3pt!important;}
   /* Lote QR */
   #modal-lote-print.printing{
     display:block!important;position:fixed!important;
@@ -567,7 +568,8 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
     <button type="button" class="btn-access btn-worker" onclick="openLogin('worker')">✦ &nbsp;Acceso Colaborador</button>
   </div>
 </div>
-<p class="footer-tag">Ross de Lune · Novias y Quinceañeras · Producción v69.0 · Cláusula NOVENA</p>
+<!-- v70.1 print contrato: 1) html,body min-height:0 2) #screen-panel min-height:0 3) modales contrato/notas fixed->absolute (QR lote sigue fixed) 4) open>div padding .5cm->.2cm + min-height:0 + height:auto 5) #contrato-content p margin 3pt->2pt line-height:1.28 6) #contrato-content table margin 4pt->3pt 7) firmas 60pt->25pt 8) footer v70.1, fix doble impresión del contrato -->
+<p class="footer-tag">Ross de Lune · Novias y Quinceañeras · Producción v70.1 fix  Doble impresion del contrato.</p>
 
 <!-- ══ LOGIN ══ -->
 <div class="overlay" id="ov-login">
@@ -2110,20 +2112,11 @@ const firebaseConfig = {
   appId: "1:510898405169:web:77f36cf5215f82be013a10",
   measurementId: "G-KENSFN9PPR"
 };
-//const firebaseConfig = {
-//  apiKey: "AIzaSyAHjsNsRDEQgS1okNY5f7wtchP7-NqsgJg",
-//  authDomain: "rdl-mono-demo.firebaseapp.com",
-//  projectId: "rdl-mono-demo",
-//  storageBucket: "rdl-mono-demo.firebasestorage.app",
-//  messagingSenderId: "149747345249",
-//  appId: "1:149747345249:web:ddb67bc51cfcd9e1e4c720"
-//};
 
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
-//if(location.hostname==="localhost"||location.hostname==="127.0.0.1"){auth.useEmulator("http://localhost:9099");db.settings({host:"localhost:8080",ssl:false});console.log("🔧 Modo emulador activo");}
 
 // Instancia secundaria de Firebase, SOLO para verificar credenciales de un
 // segundo admin (modal de autorización de supervisor) sin cerrar la sesión
@@ -8599,8 +8592,8 @@ function generarContrato(c){
     <p style="margin-bottom:6pt"><strong>NOVENA.- ELECCIÓN Y CONFIRMACIÓN DEL VESTIDO.</strong> Una vez formalizado y firmado el contrato, no se podrán realizar cambios de modelo, talla o color del vestido contratado. EL CLIENTE deberá verificar y confirmar su elección antes de la firma del presente contrato. Asimismo, no se realizan devoluciones de dinero.</p>
     <table style="width:100%;border-collapse:collapse;margin-top:8pt;font-size:7pt;text-align:center">
       <tr>
-        <td style="width:50%;padding:0 10pt"><div style="border-top:1pt solid #333;padding-top:3pt;margin-top:60pt">NOMBRE Y FIRMA DE LA CLIENTE</div><div style="color:#666;margin-top:2pt">${c.nombre||"___________________________"}</div></td>
-        <td style="width:50%;padding:0 10pt"><div style="border-top:1pt solid #333;padding-top:3pt;margin-top:60pt">NOMBRE Y FIRMA DEL PROVEEDOR</div><div style="color:#666;margin-top:2pt">Ross de Lune</div></td>
+        <td style="width:50%;padding:0 10pt"><div style="border-top:1pt solid #333;padding-top:3pt;margin-top:25pt">NOMBRE Y FIRMA DE LA CLIENTE</div><div style="color:#666;margin-top:2pt">${c.nombre||"___________________________"}</div></td>
+        <td style="width:50%;padding:0 10pt"><div style="border-top:1pt solid #333;padding-top:3pt;margin-top:25pt">NOMBRE Y FIRMA DEL PROVEEDOR</div><div style="color:#666;margin-top:2pt">Ross de Lune</div></td>
       </tr>
     </table>
     <div style="text-align:center;margin-top:4pt;font-size:6.5pt;color:#AAA">Fecha de evento acordada: ${fE}</div>
