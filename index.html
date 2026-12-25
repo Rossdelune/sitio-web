@@ -569,7 +569,7 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
   </div>
 </div>
 <!-- v70.1 print contrato: 1) html,body min-height:0 2) #screen-panel min-height:0 3) modales contrato/notas fixed->absolute (QR lote sigue fixed) 4) open>div padding .5cm->.2cm + min-height:0 + height:auto 5) #contrato-content p margin 3pt->2pt line-height:1.28 6) #contrato-content table margin 4pt->3pt 7) firmas 60pt->25pt 8) footer v70.1, fix doble impresión del contrato -->
-<p class="footer-tag">Ross de Lune · Novias y Quinceañeras · Producción v70.1 fix  Doble impresion del contrato.</p>
+<p class="footer-tag">Ross de Lune · Novias y Quinceañeras · Producción v70.2 fix 6 modales con SIN 100vh.</p>
 
 <!-- ══ LOGIN ══ -->
 <div class="overlay" id="ov-login">
@@ -1964,7 +1964,7 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
 
 <!-- MODAL NOTA SENCILLA -->
 <div class="overlay" id="modal-nota-sencilla" style="z-index:300;align-items:flex-start;padding:0;overflow-y:auto">
-  <div style="background:#fff;width:100%;max-width:780px;margin:0 auto;padding:2rem;position:relative;min-height:100vh">
+  <div style="background:#fff;width:100%;max-width:780px;margin:0 auto;padding:2rem;position:relative">
     <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;gap:.5rem;flex-wrap:wrap">
       <button onclick="closeNotaSencilla()" style="background:none;border:1px solid #DDD;padding:.4rem .9rem;border-radius:2px;cursor:pointer;font-size:.75rem">✕ Cerrar</button>
       <button onclick="imprimirNotaSencilla()" style="background:var(--dorado-g);color:#FFF8EC;border:none;padding:.5rem 1.2rem;border-radius:2px;cursor:pointer;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase">🖨️ Imprimir</button>
@@ -2025,7 +2025,7 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
 
 <!-- MODAL COTIZACIÓN IMPRIMIBLE -->
 <div class="overlay" id="modal-cotizacion-print" style="z-index:300;align-items:flex-start;padding:0;overflow-y:auto">
-  <div style="background:#fff;width:100%;max-width:780px;margin:0 auto;padding:2rem;position:relative;min-height:100vh">
+  <div style="background:#fff;width:100%;max-width:780px;margin:0 auto;padding:2rem;position:relative">
     <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;gap:.5rem;flex-wrap:wrap">
       <button onclick="cqCerrarPrint()" style="background:none;border:1px solid #DDD;padding:.4rem .9rem;border-radius:2px;cursor:pointer;font-size:.75rem">✕ Cerrar</button>
       <button onclick="cqEjecutarImpresion()" style="background:var(--dorado-g);color:#FFF8EC;border:none;padding:.5rem 1.2rem;border-radius:2px;cursor:pointer;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase">🖨️ Imprimir</button>
@@ -2045,7 +2045,7 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
 
 <!-- MODAL NOTA DE VENTA -->
 <div class="overlay" id="modal-nota" style="z-index:300;align-items:flex-start;padding:0;overflow-y:auto">
-  <div style="background:#fff;width:100%;max-width:780px;margin:0 auto;padding:2rem;position:relative;min-height:100vh">
+  <div style="background:#fff;width:100%;max-width:780px;margin:0 auto;padding:2rem;position:relative">
     <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;gap:.5rem;flex-wrap:wrap">
       <button onclick="closeNotaVenta()" style="background:none;border:1px solid #DDD;padding:.4rem .9rem;border-radius:2px;cursor:pointer;font-size:.75rem;letter-spacing:.1em">✕ Cerrar</button>
       <button onclick="imprimirNota()" style="background:var(--dorado-g);color:#FFF8EC;border:none;padding:.5rem 1.2rem;border-radius:2px;cursor:pointer;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase">🖨️ Imprimir</button>
@@ -2056,7 +2056,7 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
 
 <!-- MODAL CONTRATO -->
 <div class="overlay" id="modal-contrato" style="z-index:300;align-items:flex-start;padding:0;overflow-y:auto">
-  <div style="background:#fff;width:100%;max-width:780px;margin:0 auto;padding:2rem;position:relative;min-height:100vh">
+  <div style="background:#fff;width:100%;max-width:780px;margin:0 auto;padding:2rem;position:relative">
     <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;gap:.5rem;flex-wrap:wrap">
       <button onclick="closeContrato()" style="background:none;border:1px solid #DDD;padding:.4rem .9rem;border-radius:2px;cursor:pointer;font-size:.75rem;letter-spacing:.1em">✕ Cerrar</button>
       <button onclick="imprimirContrato()" style="background:var(--dorado-g);color:#FFF8EC;border:none;padding:.5rem 1.2rem;border-radius:2px;cursor:pointer;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase">🖨️ Imprimir</button>
@@ -2067,7 +2067,7 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
 
 <!-- MODAL FORMATO DE ENTREGA -->
 <div class="overlay" id="modal-entrega" style="z-index:300;align-items:flex-start;padding:0;overflow-y:auto">
-  <div style="background:#fff;width:100%;max-width:780px;margin:0 auto;padding:2rem;position:relative;min-height:100vh">
+  <div style="background:#fff;width:100%;max-width:780px;margin:0 auto;padding:2rem;position:relative">
     <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;gap:.5rem;flex-wrap:wrap">
       <button type="button" onclick="closeEntrega()" style="background:none;border:1px solid #DDD;padding:.4rem .9rem;border-radius:2px;cursor:pointer;font-size:.75rem;letter-spacing:.1em">✕ Cerrar</button>
       <button type="button" onclick="imprimirEntrega()" style="background:var(--dorado-g);color:#FFF8EC;border:none;padding:.5rem 1.2rem;border-radius:2px;cursor:pointer;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase">🖨️ Imprimir</button>
@@ -2078,7 +2078,7 @@ select.status-badge{border:none;cursor:pointer;appearance:none;-webkit-appearanc
 
 <!-- MODAL FORMATO DE AJUSTE -->
 <div class="overlay" id="modal-ajustes" style="z-index:300;align-items:flex-start;padding:0;overflow-y:auto">
-  <div style="background:#fff;width:100%;max-width:780px;margin:0 auto;padding:2rem;position:relative;min-height:100vh">
+  <div style="background:#fff;width:100%;max-width:780px;margin:0 auto;padding:2rem;position:relative">
     <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;gap:.5rem;flex-wrap:wrap">
       <button type="button" onclick="closeFormatoAjuste()" style="background:none;border:1px solid #DDD;padding:.4rem .9rem;border-radius:2px;cursor:pointer;font-size:.75rem;letter-spacing:.1em">✕ Cerrar</button>
       <button type="button" onclick="imprimirAjuste()" style="background:var(--dorado-g);color:#FFF8EC;border:none;padding:.5rem 1.2rem;border-radius:2px;cursor:pointer;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase">🖨️ Imprimir / Guardar PDF</button>
